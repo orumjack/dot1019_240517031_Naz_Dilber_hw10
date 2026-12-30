@@ -38,3 +38,10 @@ for item in buyable:
                 quarter_matches += 1 
 
 not_buyable = len(items) - len(buyable)
+
+print('=== ANIMAL CROSSING ECONOMY ===')
+print('Total items:', len(items))
+print('\n1. Top 5 categories')
+for category, count in sorted(counts.items(), key=lambda pair: pair[1], reverse=True)[:5]:
+    print(f'{category}: {count:,}')
+print('\n2. Five most expensive items')
