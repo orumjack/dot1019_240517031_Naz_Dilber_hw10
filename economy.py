@@ -25,3 +25,14 @@ averages = {}
 for category in sell_totals:
     averages[category] = sell_totals[category] / sell_counts[category]
 ranked_averages = sorted(averages.items(), key=lambda pair: pair[1], reverse=True)
+
+compared = 0
+quarter_matches = 0
+for item in buyable:
+    if item['sell'] not in ('NA', ''):
+        buy = int(item['buy'])
+        sell = int(item['sell'])
+        if buy > 0:
+            compared += 1
+            if sell == buy // 4:
+                quarter_matches += 1
