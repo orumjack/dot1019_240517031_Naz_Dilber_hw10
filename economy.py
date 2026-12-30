@@ -7,9 +7,21 @@ counts = {}
 for item in items:
     category = item['category']
     counts[category] = counts.get(category, 0) + 1
-    
+
 buyable = []
 for item in items:
     if item['buy'] not in ('NA', ''):
         buyable.append(item)
 expensive = sorted(buyable, key=lambda item: int(item['buy']), reverse=True)[:5]
+
+sell_totals = {}
+sell_counts = {}
+for item in items:
+    if item['sell'] not in ('NA', ''):
+        category = item['category']
+        sell_totals[category] = sell_totals.get(category, 0) + int(item['sell'])
+        sell_counts[category] = sell_counts.get(category, 0) + 1
+averages = {}
+for category in sell_totals:
+    averages[category] = sell_totals[category] / sell_counts[category]
+ranked_averages = sorted(averages.items(), key=lambda pair: pair[1], reverse=True)
