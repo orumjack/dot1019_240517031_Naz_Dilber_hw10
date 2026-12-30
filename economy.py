@@ -35,4 +35,6 @@ for item in buyable:
         if buy > 0:
             compared += 1
             if sell == buy // 4:
-                quarter_matches += 1
+                quarter_matches += 1 
+
+not_buyable = len(items) - len(buyable)
