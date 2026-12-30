@@ -45,3 +45,19 @@ print('\n1. Top 5 categories')
 for category, count in sorted(counts.items(), key=lambda pair: pair[1], reverse=True)[:5]:
     print(f'{category}: {count:,}')
 print('\n2. Five most expensive items')
+for item in expensive:
+    print(f"{item['name']}: {int(item['buy']):,} Bells")
+print('\n3. Average sell price by category')
+for category, average in ranked_averages:
+    print(f'{category}: {average:,.2f} Bells')
+if ranked_averages:
+    print('Highest:', ranked_averages[0][0])
+    print('Lowest:', ranked_averages[-1][0])
+print('\n4. Buy and sell rule')
+print(f'Sell equals buy // 4 for {quarter_matches:,} of {compared:,} comparable items.')
+if compared:
+    print(f'Match rate: {quarter_matches / compared:.1%}')
+print('A lower sell price discourages buying and immediately reselling items for profit.')
+print('\n5. How many items cannot be bought?')
+print(f'{not_buyable:,} items')
+print('================================')
